@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>₹3000/Month — Student Side Hustles India</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink2: #3d3d5c;
+    --ink3: #6b6b8a;
+    --surface: #f5f4f0;
+    --card: #ffffff;
+    --accent: #ff5722;
+    --accent2: #ff8a50;
+    --green: #00c896;
+    --green-bg: #e6fff8;
+    --green-text: #006b50;
+    --amber: #f59e0b;
+    --amber-bg: #fffbeb;
+    --amber-text: #92400e;
+    --blue: #3b82f6;
+    --blue-bg: #eff6ff;
+    --blue-text: #1e3a8a;
+    --red-bg: #fff1f0;
+    --red-text: #b91c1c;
+    --border: rgba(26,26,46,0.1);
+    --border-strong: rgba(26,26,46,0.2);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: white;
+    padding: 60px 40px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.08;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: var(--green);
+    opacity: 0.07;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,87,34,0.2);
+    color: #ff8a50;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 99px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,87,34,0.3);
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent2); }
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    max-width: 540px;
+    margin: 0 auto 28px;
+    font-size: 15px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: white;
+  }
+  .hero-stat span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  .section { padding: 48px 0 32px; }
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .section-sub {
+    color: var(--ink3);
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  /* HUSTLE CARDS */
+  .hustle-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .hustle-header {
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hustle-left { display: flex; align-items: flex-start; gap: 14px; }
+  .hustle-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .hustle-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .hustle-subtitle { font-size: 13px; color: var(--ink3); }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 99px;
+  }
+  .badge-easy { background: var(--green-bg); color: var(--green-text); }
+  .badge-medium { background: var(--amber-bg); color: var(--amber-text); }
+  .badge-hard { background: var(--red-bg); color: var(--red-text); }
+  .badge-earning { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+  .badge-time { background: var(--blue-bg); color: var(--blue-text); }
+  .badge-scalable {
+    background: linear-gradient(90deg, #fff7ed, #fef3c7);
+    color: #b45309;
+    border: 1px solid #fed7aa;
+  }
+
+  .hustle-body { padding: 20px 24px; }
+
+  .steps-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 14px;
+  }
+  .steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .step { display: flex; align-items: flex-start; gap: 12px; }
+  .step-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text { font-size: 14px; color: var(--ink2); line-height: 1.5; }
+  .step-text strong { color: var(--ink); font-weight: 500; }
+
+  .info-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .info-box {
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .info-box-label { font-size: 11px; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+  .info-box-val { font-size: 13px; color: var(--ink); font-weight: 500; }
+  .info-box-val a { color: var(--accent); text-decoration: none; }
+
+  /* QUICK WIN */
+  .quick-win {
+    background: linear-gradient(135deg, #fff7f5 0%, #fff3ee 100%);
+    border: 1px solid rgba(255,87,34,0.2);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .quick-win-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .quick-win-icon {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .quick-win-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* WEEKLY PLAN */
+  .week-grid { display: flex; flex-direction: column; gap: 12px; }
+  .week-card {
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: flex;
+  }
+  .week-label {
+    width: 90px;
+    min-width: 90px;
+    background: var(--ink);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 10px;
+    line-height: 1.3;
+  }
+  .week-content { padding: 14px 16px; font-size: 13px; color: var(--ink2); }
+  .week-content strong { color: var(--ink); display: block; font-size: 14px; margin-bottom: 4px; }
+  .week-tasks { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+  .week-task::before { content: "→ "; color: var(--accent); font-weight: 700; }
+
+  /* MISTAKES */
+  .mistake-grid { display: flex; flex-direction: column; gap: 10px; }
+  .mistake-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+  }
+  .mistake-icon {
+    width: 28px; height: 28px;
+    background: var(--red-bg);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .mistake-text { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .mistake-text strong { color: var(--ink); font-weight: 500; display: block; margin-bottom: 2px; }
+
+  /* EARNINGS TABLE */
+  .earnings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .earnings-table th {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink3);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .earnings-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink2);
+    vertical-align: middle;
+  }
+  .earnings-table tr:last-child td { border-bottom: none; }
+  .earnings-table tr:hover td { background: var(--surface); }
+  .earning-range {
+    font-weight: 600;
+    color: var(--green-text);
+    background: var(--green-bg);
+    padding: 3px 8px;
+    border-radius: 99px;
+    font-size: 12px;
+  }
+  .diff-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 13px;
+    margin-top: 40px;
+  }
+  .footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ACCORDION */
+  details { }
+  details summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    user-select: none;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after {
+    content: '+';
+    font-size: 20px;
+    color: var(--ink3);
+    font-weight: 300;
+    line-height: 1;
+  }
+  details[open] summary::after { content: '−'; }
+  details[open] summary { border-bottom: 1px solid var(--border); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 36px; }
+    .info-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    .hustle-header { flex-direction: column; }
+    .week-label { width: 70px; min-width: 70px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Student Side Hustles · India 2025</div>
+  <h1>Earn <span>₹3,000+/month</span><br>with just a laptop</h1>
+  <p>Zero experience. Zero investment. Realistic methods that actually work for Indian college students.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>6</strong><span>Methods</span></div>
+    <div class="hero-stat"><strong>7–30</strong><span>Days to first pay</span></div>
+    <div class="hero-stat"><strong>₹0</strong><span>Startup cost</span></div>
+    <div class="hero-stat"><strong>1–3 hrs</strong><span>Daily time</span></div>
+  </div>
+</div>
+
+<!-- QUICK WINS -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Start Here</div>
+    <div class="section-title">Fastest ways to your first ₹1,000</div>
+    <div class="section-sub">Before diving in, pick one of these two for immediate results.</div>
+
+    <div class="quick-win">
+      <div class="quick-win-header">
+        <div class="quick-win-icon">⚡</div>
+        <div>
+          <div class="quick-win-title">Option 1 — Sell a service on Fiverr (3–7 days)</div>
+        </div>
+      </div>
+      <div style="font-size:14px;color:var(--ink2);line-height:1.6;">
+        Create a Fiverr gig for something you can do today — typing/data entry, making a simple logo in Canva, writing a short product description, or translating English ↔ Hindi. Price it at ₹400–600 per order. Share the gig link in 5 WhatsApp groups and 2 Facebook groups. Your first order will usually come within a week. Complete 2–3 orders = ₹1,000+ in hand.
+      </div>
+    </div>
+
+    <div class="quick-win">
+      <div class="quick-win-header">
+        <div class="quick-win-icon">💬</div>
+        <div>
+          <div class="quick-win-title">Option 2 — Sell notes or tutoring locally (1–3 days)</div>
+        </div>
+      </div>
+      <div style="font-size:14px;color:var(--ink2);line-height:1.6;">
+        Post in your college WhatsApp/Telegram groups offering to sell your typed notes for ₹50–100 per subject, or offer 1-on-1 online tuition to juniors at ₹150–200/hour. No platform needed. Direct UPI payment. This is the single fastest way to cash in hand.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EARNINGS SUMMARY -->
+<div class="container">
+  <div class="section-label">Overview</div>
+  <div class="section-title">All methods at a glance</div>
+  <div class="section-sub" style="margin-bottom:16px;">Sorted from easiest to hardest.</div>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table class="earnings-table">
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Difficulty</th>
+          <th>Monthly Range</th>
+          <th>Time to Earn</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Online Tutoring</strong></td>
+          <td><span class="diff-dot" style="background:#00c896;"></span>Easy</td>
+          <td><span class="earning-range">₹3,000–10,000</span></td>
+          <td>3–7 days</td>
+        </tr>
+        <tr>
+          <td><strong>Freelance Data Entry / Typing</strong></td>
+          <td><span class="diff-dot" style="background:#00c896;"></span>Easy</td>
+          <td><span class="earning-range">₹2,000–6,000</span></td>
+          <td>5–10 days</td>
+        </tr>
+        <tr>
+          <td><strong>Content Writing</strong></td>
+          <td><span class="diff-dot" style="background:#f59e0b;"></span>Medium</td>
+          <td><span class="earning-range">₹3,000–12,000</span></td>
+          <td>7–14 days</td>
+        </tr>
+        <tr>
+          <td><strong>Canva Graphic Design</strong></td>
+          <td><span class="diff-dot" style="background:#f59e0b;"></span>Medium</td>
+          <td><span class="earning-range">₹3,000–15,000</span></td>
+          <td>7–21 days</td>
+        </tr>
+        <tr>
+          <td><strong>YouTube / Instagram Reels (Faceless)</strong></td>
+          <td><span class="diff-dot" style="background:#f59e0b;"></span>Medium</td>
+          <td><span class="earning-range">₹2,000–20,000+</span></td>
+          <td>30–60 days</td>
+        </tr>
+        <tr>
+          <td><strong>Affiliate Marketing</strong></td>
+          <td><span class="diff-dot" style="background:#ef4444;"></span>Hard</td>
+          <td><span class="earning-range">₹1,000–30,000+</span></td>
+          <td>30–90 days</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- METHODS -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Detailed Methods</div>
+    <div class="section-title">Step-by-step guides</div>
+    <div class="section-sub">Click any card to expand the full guide.</div>
+
+    <!-- METHOD 1: TUTORING -->
+    <div class="hustle-card">
+      <details open>
+        <summary>
+          <div class="hustle-left">
+            <div class="hustle-icon" style="background:#e6fff8;">📚</div>
+            <div>
+              <div class="hustle-title">1. Online Tutoring</div>
+              <div class="badges">
+                <span class="badge badge-easy">Easy</span>
+                <span class="badge badge-earning">₹3,000–10,000/mo</span>
+                <span class="badge badge-time">1–2 hrs/day</span>
+                <span class="badge badge-scalable">⬆ Scalable</span>
+              </div>
+            </div>
+          </div>
+        </summary>
+        <div class="hustle-body">
+          <div class="steps-title">How to start</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Pick 1–2 subjects you're confident in (Class 9–12 level is easiest to start — massive demand).</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Create a free profile on <strong>Superprof</strong> or <strong>UrbanPro</strong> — upload a photo, write 3 sentences about your background.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Post in college/school WhatsApp groups: "Online tuition for Class 10/12 — ₹150/hr. DM me." This usually gets the fastest responses.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Use <strong>Google Meet (free)</strong> for sessions. Take payment via <strong>UPI (GPay/PhonePe)</strong> — demand advance payment.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">After 3–4 students, ask them for referrals. Word-of-mouth is your best growth tool here.</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-box">
+              <div class="info-box-label">Platforms</div>
+              <div class="info-box-val">UrbanPro, Superprof, WhatsApp</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Skills needed</div>
+              <div class="info-box-val">Good subject knowledge + patience</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Learn in</div>
+              <div class="info-box-val">Instantly — you already know it</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">How to scale</div>
+              <div class="info-box-val">Add more students → group classes → sell recorded courses</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- METHOD 2: DATA ENTRY -->
+    <div class="hustle-card">
+      <details>
+        <summary>
+          <div class="hustle-left">
+            <div class="hustle-icon" style="background:#eff6ff;">⌨️</div>
+            <div>
+              <div class="hustle-title">2. Freelance Data Entry / Typing</div>
+              <div class="badges">
+                <span class="badge badge-easy">Easy</span>
+                <span class="badge badge-earning">₹2,000–6,000/mo</span>
+                <span class="badge badge-time">1–2 hrs/day</span>
+              </div>
+            </div>
+          </div>
+        </summary>
+        <div class="hustle-body">
+          <div class="steps-title">How to start</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Sign up on <strong>Fiverr</strong> and <strong>Truelancer</strong> (both have strong Indian user bases).</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Create gigs: "I will do Excel data entry," "I will type handwritten notes into Word/PDF," "I will clean your messy spreadsheet."</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Price starting at ₹300–500 per task to build reviews fast. Raise prices after 5+ reviews.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Deliver 100% accuracy and on time — ratings are everything on these platforms.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">Expand to PDF to Word conversion, form filling, or web research as you gain confidence.</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-box">
+              <div class="info-box-label">Platforms</div>
+              <div class="info-box-val">Fiverr, Truelancer, Workchest, Guru</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Skills needed</div>
+              <div class="info-box-val">MS Excel / Google Sheets basics, fast typing</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Learn in</div>
+              <div class="info-box-val">1–2 days via free YouTube tutorials</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Note</div>
+              <div class="info-box-val">Low growth ceiling — treat as starter, not long-term</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- METHOD 3: CONTENT WRITING -->
+    <div class="hustle-card">
+      <details>
+        <summary>
+          <div class="hustle-left">
+            <div class="hustle-icon" style="background:#fef3c7;">✍️</div>
+            <div>
+              <div class="hustle-title">3. Content Writing / Copywriting</div>
+              <div class="badges">
+                <span class="badge badge-medium">Medium</span>
+                <span class="badge badge-earning">₹3,000–12,000/mo</span>
+                <span class="badge badge-time">1–3 hrs/day</span>
+                <span class="badge badge-scalable">⬆ Scalable</span>
+              </div>
+            </div>
+          </div>
+        </summary>
+        <div class="hustle-body">
+          <div class="steps-title">How to start</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Write 2–3 sample articles (500–800 words each) on any topic you enjoy — tech, food, fitness, finance. These are your portfolio.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Create a free <strong>Contently</strong> or <strong>Journo Portfolio</strong> page to host your samples — takes 30 minutes.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Apply on <strong>Internshala</strong> for content writing internships (many are ₹3,000–8,000/month stipend with no experience required).</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Simultaneously post gigs on <strong>Fiverr</strong>: "I will write a 500-word SEO blog post" starting at ₹500.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">Learn the basics of SEO writing (free — YouTube "SEO content writing for beginners"). This alone doubles your rates in 30 days.</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-box">
+              <div class="info-box-label">Platforms</div>
+              <div class="info-box-val">Internshala, Fiverr, Pepper Content, Writesonic Jobs</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Skills needed</div>
+              <div class="info-box-val">Good English, ability to research topics, basic SEO</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Learn in</div>
+              <div class="info-box-val">3–5 days (HubSpot free content marketing cert)</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">How to scale</div>
+              <div class="info-box-val">Specialize (tech/finance/health) → charge ₹2–5 per word</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- METHOD 4: GRAPHIC DESIGN -->
+    <div class="hustle-card">
+      <details>
+        <summary>
+          <div class="hustle-left">
+            <div class="hustle-icon" style="background:#fce7f3;">🎨</div>
+            <div>
+              <div class="hustle-title">4. Canva Graphic Design</div>
+              <div class="badges">
+                <span class="badge badge-medium">Medium</span>
+                <span class="badge badge-earning">₹3,000–15,000/mo</span>
+                <span class="badge badge-time">1–3 hrs/day</span>
+                <span class="badge badge-scalable">⬆ Scalable</span>
+              </div>
+            </div>
+          </div>
+        </summary>
+        <div class="hustle-body">
+          <div class="steps-title">How to start</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Sign up for <strong>Canva Free</strong> (canva.com) — it's powerful enough for most client work without paying anything.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Create 5 sample designs: a social media post, a logo, a flyer, a resume, and a YouTube thumbnail. Save these as your portfolio.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Offer services to local businesses on Instagram DM: "I make social media creatives for ₹800–1,500 for a 10-post pack."</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Create Fiverr gigs: "I will design a professional logo," "I will make 10 Instagram posts." Logo gigs on Fiverr sell extremely well in India.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">Watch Canva YouTube tutorials (official Canva channel is excellent). Dedicate 1 week to learning before pitching clients.</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-box">
+              <div class="info-box-label">Platforms</div>
+              <div class="info-box-val">Fiverr, Instagram DMs, Internshala, 99designs</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Skills needed</div>
+              <div class="info-box-val">Canva, basic design sense, colour/font awareness</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Learn in</div>
+              <div class="info-box-val">5–7 days (Canva Design School — free)</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">How to scale</div>
+              <div class="info-box-val">Learn Adobe tools → premium pricing → agency work</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- METHOD 5: YOUTUBE/REELS -->
+    <div class="hustle-card">
+      <details>
+        <summary>
+          <div class="hustle-left">
+            <div class="hustle-icon" style="background:#fee2e2;">📱</div>
+            <div>
+              <div class="hustle-title">5. Faceless YouTube / Instagram Reels</div>
+              <div class="badges">
+                <span class="badge badge-medium">Medium</span>
+                <span class="badge badge-earning">₹2,000–20,000+/mo</span>
+                <span class="badge badge-time">1–2 hrs/day</span>
+                <span class="badge badge-scalable">⬆ Very Scalable</span>
+              </div>
+            </div>
+          </div>
+        </summary>
+        <div class="hustle-body">
+          <div class="steps-title">How to start</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Pick a niche: "Exam tips," "Daily Hindi vocab," "Budget food recipes," "PC tips in Hindi." Faceless = no camera needed.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Use <strong>CapCut (free)</strong> to create text+voiceover Reels or YouTube Shorts. No fancy editing required — consistency matters more.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Post 1 Reel/Short per day for 30 days. Use trending audio on Reels. For YouTube Shorts, focus on useful content.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Monetise early via <strong>Instagram Collabs/Brand Deals</strong> (even at 500–1000 followers for micro-niche). YouTube needs 1,000 subs + 4,000 hrs for AdSense.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">Add affiliate links in bio (Amazon/Flipkart Affiliate) for passive income from day one.</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-box">
+              <div class="info-box-label">Platforms</div>
+              <div class="info-box-val">YouTube Shorts, Instagram Reels</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Tools (all free)</div>
+              <div class="info-box-val">CapCut, Canva, ElevenLabs (voice), ChatGPT (scripts)</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Learn in</div>
+              <div class="info-box-val">3–5 days to start creating</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Warning</div>
+              <div class="info-box-val">Income takes 30–60 days to start. Don't quit early.</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- METHOD 6: AFFILIATE -->
+    <div class="hustle-card">
+      <details>
+        <summary>
+          <div class="hustle-left">
+            <div class="hustle-icon" style="background:#f5f3ff;">🔗</div>
+            <div>
+              <div class="hustle-title">6. Affiliate Marketing</div>
+              <div class="badges">
+                <span class="badge badge-hard">Hard</span>
+                <span class="badge badge-earning">₹1,000–30,000+/mo</span>
+                <span class="badge badge-time">2–3 hrs/day</span>
+                <span class="badge badge-scalable">⬆ Very Scalable</span>
+              </div>
+            </div>
+          </div>
+        </summary>
+        <div class="hustle-body">
+          <div class="steps-title">How to start</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Sign up for <strong>Amazon Associates India</strong> or <strong>Flipkart Affiliate</strong> — both are free and approve students instantly.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Pick a product category you understand: smartphones, books, stationery, fitness equipment.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Create a <strong>free Blogger or WordPress blog</strong>. Write "Best [product] under ₹500" or "Top 5 [product] for students" type posts. These rank well on Google.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Share affiliate links on WhatsApp groups, Telegram channels, and your Instagram bio.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">Add affiliate links to your YouTube video descriptions if you're doing method 5 simultaneously — great combo.</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-box">
+              <div class="info-box-label">Platforms</div>
+              <div class="info-box-val">Amazon Associates, Flipkart, CueLinks, VCommission</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Skills needed</div>
+              <div class="info-box-val">Basic SEO, writing, social media</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Learn in</div>
+              <div class="info-box-val">1–2 weeks (Neil Patel's blog is free and excellent)</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-label">Warning</div>
+              <div class="info-box-val">Takes 1–3 months for consistent income. Be patient.</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<!-- WEEKLY PLAN -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Action Plan</div>
+    <div class="section-title">Your first 4 weeks</div>
+    <div class="section-sub">Follow this plan and you'll have your first ₹3,000 by end of Week 4.</div>
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-label">WEEK 1<br>Setup</div>
+        <div class="week-content">
+          <strong>Build your foundation (Days 1–7)</strong>
+          <div class="week-tasks">
+            <div class="week-task">Sign up on Fiverr, Internshala, UrbanPro — all 3</div>
+            <div class="week-task">Create your first gig (data entry or tutoring — whichever you can do today)</div>
+            <div class="week-task">Write 2 sample articles OR make 3 Canva designs for portfolio</div>
+            <div class="week-task">Post in 5 WhatsApp/Telegram groups announcing your services</div>
+            <div class="week-task">Goal: ₹200–500 from first micro-task or referral</div>
+          </div>
+        </div>
+      </div>
+      <div class="week-card">
+        <div class="week-label">WEEK 2<br>Skill Up</div>
+        <div class="week-content">
+          <strong>Learn + Apply (Days 8–14)</strong>
+          <div class="week-tasks">
+            <div class="week-task">Spend 1 hour/day on YouTube learning your chosen skill (Canva / SEO writing / tutoring tips)</div>
+            <div class="week-task">Apply to 3 Internshala internships for content writing or design</div>
+            <div class="week-task">Deliver first Fiverr gig perfectly (even if cheaply priced — you need that first review)</div>
+            <div class="week-task">Join 2 Facebook groups for freelancers in India to find leads</div>
+            <div class="week-task">Goal: ₹500–1,000 earned this week</div>
+          </div>
+        </div>
+      </div>
+      <div class="week-card">
+        <div class="week-label">WEEK 3<br>Growth</div>
+        <div class="week-content">
+          <strong>Scale and diversify (Days 15–21)</strong>
+          <div class="week-tasks">
+            <div class="week-task">Add a second method alongside your first (e.g., start affiliate links while tutoring)</div>
+            <div class="week-task">Raise prices by 20% after first 2–3 positive reviews</div>
+            <div class="week-task">Create your second Fiverr gig in a related category</div>
+            <div class="week-task">Cold DM 10 small businesses on Instagram for design/content work</div>
+            <div class="week-task">Goal: ₹1,000–1,500 earned this week</div>
+          </div>
+        </div>
+      </div>
+      <div class="week-card">
+        <div class="week-label">WEEK 4<br>Momentum</div>
+        <div class="week-content">
+          <strong>Build repeat income (Days 22–30)</strong>
+          <div class="week-tasks">
+            <div class="week-task">Ask happy clients for referrals (offer 1 free task/lesson for every referral who pays)</div>
+            <div class="week-task">Set up Amazon Associates and add links to all your content</div>
+            <div class="week-task">Review what worked best → double down on that one method</div>
+            <div class="week-task">Track earnings in a Google Sheet to stay motivated and plan ahead</div>
+            <div class="week-task">Goal: ₹3,000+ total for the month ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MISTAKES -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">Watch Out</div>
+    <div class="section-title">Common mistakes to avoid</div>
+    <div class="section-sub" style="margin-bottom:20px;">Most beginners fail for one of these reasons.</div>
+    <div class="mistake-grid">
+      <div class="mistake-item">
+        <div class="mistake-icon">⚠</div>
+        <div class="mistake-text">
+          <strong>Trying 5 methods at once</strong>
+          Pick ONE method for the first 2 weeks. Spreading attention across methods means mastering none of them. Focus is your unfair advantage.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-icon">⚠</div>
+        <div class="mistake-text">
+          <strong>Joining "earn money online" Telegram groups</strong>
+          99% of these are scams — task-based apps (like "like 50 posts for ₹500"), paid surveys with fake payouts, MLM schemes. If it asks you to pay first, run.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-icon">⚠</div>
+        <div class="mistake-text">
+          <strong>Underpricing forever</strong>
+          Starting low is fine to get reviews — but staying at ₹200/task for months kills your motivation. Raise rates after 3–5 positive reviews without apology.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-icon">⚠</div>
+        <div class="mistake-text">
+          <strong>Waiting until you feel "ready"</strong>
+          You will never feel 100% ready. Put out your first gig/post on Day 1. Skills improve through doing, not through more watching tutorials.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-icon">⚠</div>
+        <div class="mistake-text">
+          <strong>Ignoring taxes & payment records</strong>
+          Earnings above ₹2.5L/year are taxable in India. Keep records of all UPI transactions. Use a separate UPI ID for side hustle income from the start.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-icon">⚠</div>
+        <div class="mistake-text">
+          <strong>Quitting after 2 weeks</strong>
+          Content creation and affiliate marketing take 30–90 days to show results. Quitting at Week 2 is the single most common reason students fail online.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Start today. Not tomorrow.</strong><br>
+  Every successful freelancer started with zero experience — the only difference is they sent that first message.
+  <br><br>
+  All platforms listed are legal, free to join, and widely used by Indian students. No investment required.
+</div>
+
+</body>
+</html>
